@@ -4,13 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>회원가입 - 강의실 대여 시스템</title>
+  <title>회원가입 - 예술관 공간 대여 시스템</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
-  <style>
-    body {
-      background: none;
-    }
-  </style>
 </head>
 
 <body>
@@ -18,88 +16,98 @@
 
   <div class="login-page">
     <div class="login-logo">
-      <span class="logo-icon">📝</span>
-      <h1>회원<span>가입</span></h1>
-      <p>학사정보 연동 없이 자유롭게 계정을 생성하세요</p>
+      <div class="logo-mark">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6"/>
+        </svg>
+      </div>
+      <h1>신규 계정 등록</h1>
+      <p>이름, 학번(ID), 비밀번호를 입력해 계정을 생성합니다.</p>
     </div>
 
     <div class="login-card">
-      <h2>새 계정 만들기</h2>
+      <h2>회원가입</h2>
 
       <form id="register-form">
         <div class="form-group">
           <label class="form-label" for="reg-name">
-            이름 (실명) <span class="required">*</span>
+            이름 (실명)<span class="required">*</span>
           </label>
           <input type="text" id="reg-name" class="form-input" placeholder="이름을 입력하세요 (예: 홍길동)" maxlength="20" required>
-          <div class="form-hint">시스템 및 예약 명단에 표시되는 이름입니다.</div>
+          <div class="form-hint">예약 명단 및 내 정보에 표시되는 이름입니다.</div>
         </div>
 
         <div class="form-group">
           <label class="form-label" for="reg-student-id">
-            학번 또는 ID <span class="required">*</span>
+            학번 또는 ID<span class="required">*</span>
           </label>
-          <input type="text" id="reg-student-id" class="form-input" placeholder="학번 또는 사용할 ID를 입력하세요" maxlength="20" required>
+          <input type="text" id="reg-student-id" class="form-input tabular-nums" placeholder="학번 또는 사용할 ID를 입력하세요" maxlength="20" required>
           <div class="form-hint">로그인 시 사용할 고유 식별자입니다.</div>
         </div>
 
         <div class="form-group">
           <label class="form-label" for="reg-password">
-            비밀번호 <span class="required">*</span>
+            비밀번호<span class="required">*</span>
           </label>
           <div style="position:relative">
-            <input type="password" id="reg-password" class="form-input" placeholder="비밀번호를 입력하세요" autocomplete="new-password" required>
-            <button type="button" id="toggle-reg-pw" style="position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--text-light);background:none;border:none;cursor:pointer">👁</button>
+            <input type="password" id="reg-password" class="form-input" placeholder="비밀번호를 입력하세요 (4자 이상)" autocomplete="new-password" required style="padding-right:46px;">
+            <button type="button" id="toggle-reg-pw" aria-label="비밀번호 표시 전환"
+              style="position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--text-secondary);background:none;border:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:4px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
           </div>
         </div>
 
         <div class="form-group">
           <label class="form-label" for="reg-password-confirm">
-            비밀번호 확인 <span class="required">*</span>
+            비밀번호 확인<span class="required">*</span>
           </label>
-          <input type="password" id="reg-password-confirm" class="form-input" placeholder="비밀번호를 다시 한 번 입력하세요" autocomplete="new-password" required>
+          <input type="password" id="reg-password-confirm" class="form-input" placeholder="비밀번호를 다시 입력하세요" autocomplete="new-password" required>
         </div>
 
         <div id="reg-error" class="alert alert-danger" style="display:none">
-          <span class="alert-icon">⚠️</span>
+          <span class="alert-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+          </span>
           <span id="reg-error-msg"></span>
         </div>
 
-        <div class="alert alert-info" style="font-size:var(--font-xs);margin-bottom:20px;">
-          <span class="alert-icon">🔒</span>
-          <span>입력하신 계정 정보는 안전하게 암호화되어 저장됩니다.</span>
-        </div>
+        <p class="caption-text" style="margin-bottom:18px;">
+          입력하신 계정 정보는 암호화되어 저장되며 대여 관리 목적 외에 사용되지 않습니다.
+        </p>
 
         <button type="submit" class="btn btn-primary btn-full btn-lg" id="reg-btn">
-          ✅ 회원가입 완료
+          회원가입 완료
         </button>
 
-        <a href="../index.html" class="btn btn-ghost btn-full" style="margin-top:12px;border:1px solid var(--border);text-align:center;">
-          ← 로그인 화면으로 돌아가기
+        <a href="../index.html" class="btn btn-ghost btn-full" style="margin-top:10px;">
+          로그인 화면으로 돌아가기
         </a>
       </form>
     </div>
 
     <div class="login-footer">
-      <p>© 2026 강의실 대여 시스템 | 자유로운 계정 등록</p>
+      <p>© 2026 예술관 공간 대여 시스템</p>
     </div>
   </div>
 
   <script src="../js/data.js"></script>
   <script>
-    // 비밀번호 보기 토글
     document.getElementById('toggle-reg-pw').addEventListener('click', function () {
       const pw = document.getElementById('reg-password');
       if (pw.type === 'password') {
         pw.type = 'text';
-        this.textContent = '🙈';
+        this.innerHTML = Icons.eyeOff(18);
       } else {
         pw.type = 'password';
-        this.textContent = '👁';
+        this.innerHTML = Icons.eye(18);
       }
     });
 
-    // 회원가입 폼 제출
     document.getElementById('register-form').addEventListener('submit', function (e) {
       e.preventDefault();
       const name = document.getElementById('reg-name').value.trim();
@@ -111,7 +119,7 @@
       const btn = document.getElementById('reg-btn');
 
       if (!name || !studentId || !password) {
-        errorMsg.textContent = '모든 필수 항목을 입력해주세요.';
+        errorMsg.textContent = '모든 필수 항목을 입력해 주세요.';
         errorDiv.style.display = 'flex';
         return;
       }
@@ -134,20 +142,19 @@
       setTimeout(() => {
         const result = Auth.register(name, studentId, password);
         if (result.success) {
-          showToast('회원가입이 완료되었습니다! 로그인 페이지로 이동합니다.', 'success', 3000);
+          showToast('계정이 등록되었습니다. 로그인 화면으로 이동합니다.', 'success', 3000);
           setTimeout(() => {
             window.location.href = '../index.html';
-          }, 1200);
+          }, 1100);
         } else {
           errorMsg.textContent = result.error;
           errorDiv.style.display = 'flex';
           btn.disabled = false;
-          btn.textContent = '✅ 회원가입 완료';
+          btn.textContent = '회원가입 완료';
         }
-      }, 350);
+      }, 300);
     });
   </script>
 </body>
 
 </html>
-

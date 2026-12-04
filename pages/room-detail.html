@@ -3,93 +3,120 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>강의실 상세 - 강의실 대여 시스템</title>
+  <title>공간 상세 및 예약 - 예술관 공간 대여 시스템</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <style>
     .date-nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: white;
+      background: var(--surface-white);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px 20px;
-      margin-bottom: 20px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
     }
     .date-nav button {
-      width: 40px; height: 40px;
-      border-radius: 50%;
-      border: 2px solid var(--border);
-      background: white;
-      font-size: 18px;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
       cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
     }
     .date-nav button:hover {
       background: var(--primary);
-      color: white;
+      color: var(--surface);
       border-color: var(--primary);
     }
     .date-nav .date-display {
       text-align: center;
     }
     .date-nav .date-main {
+      font-family: var(--font-serif);
       font-size: var(--font-lg);
-      font-weight: 800;
-      color: var(--primary);
+      font-weight: 700;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
     }
     .date-nav .date-sub {
-      font-size: var(--font-xs);
-      color: var(--text-sub);
+      font-size: var(--font-caption);
+      color: var(--text-secondary);
     }
 
     .room-detail-header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: white;
+      background: var(--bg-canvas);
+      color: var(--text-on-dark);
       padding: 24px 20px;
-      margin: -20px -16px 20px;
-      border-radius: 0 0 var(--radius) var(--radius);
+      margin: -24px -16px 20px;
+      border-bottom: 1px solid var(--bg-canvas-border);
     }
     @media (min-width: 768px) {
       .room-detail-header {
         margin: 0 0 24px;
         border-radius: var(--radius);
+        border: 1px solid var(--bg-canvas-border);
+        padding: 26px 28px;
       }
     }
-    .room-detail-header .rh-icon {
-      font-size: 48px;
+    .room-detail-header .rh-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
       margin-bottom: 12px;
     }
+    .room-detail-header .rh-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius);
+      background: var(--bg-canvas-elevated);
+      border: 1px solid var(--bg-canvas-border);
+      color: var(--text-on-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
     .room-detail-header .rh-name {
+      font-family: var(--font-serif);
       font-size: var(--font-2xl);
-      font-weight: 800;
-      margin-bottom: 4px;
+      font-weight: 700;
+      color: var(--text-on-dark);
+      line-height: 1.25;
     }
     .room-detail-header .rh-loc {
-      font-size: var(--font-sm);
-      opacity: 0.75;
+      font-size: var(--font-caption);
+      color: var(--text-on-dark-muted);
+      margin-top: 2px;
     }
 
     .slot-legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 14px;
+      margin-bottom: 14px;
     }
 
     .slot-legend-item {
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: var(--font-xs);
-      font-weight: 600;
-      color: var(--text-sub);
+      font-size: var(--font-caption);
+      font-weight: 500;
+      color: var(--text-secondary);
     }
 
     .slot-legend-dot {
-      width: 14px;
-      height: 14px;
+      width: 12px;
+      height: 12px;
       border-radius: 3px;
     }
 
@@ -99,92 +126,95 @@
       gap: 8px;
       margin-bottom: 20px;
     }
+    @media (min-width: 768px) {
+      .time-slots-grid-mobile {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
 
     .slot-item {
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 12px 8px;
+      padding: 11px 8px;
       border-radius: var(--radius-sm);
-      border: 2px solid;
+      border: 1px solid;
       font-size: var(--font-sm);
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
       text-align: center;
-      position: relative;
+      font-variant-numeric: tabular-nums;
     }
 
     .slot-item .slot-time {
-      font-size: var(--font-xs);
+      font-size: var(--font-caption);
       margin-bottom: 2px;
     }
 
     .slot-item .slot-status-text {
-      font-size: 11px;
-      font-weight: 600;
-      opacity: 0.8;
+      font-size: 12px;
+      font-weight: 500;
     }
 
     .slot-item.available {
-      background: rgba(39,174,96,0.08);
-      border-color: rgba(39,174,96,0.3);
-      color: var(--success);
+      background: var(--surface-white);
+      border-color: var(--status-available-border);
+      color: var(--status-available-text);
     }
     .slot-item.available:hover {
-      background: rgba(39,174,96,0.2);
-      border-color: var(--success);
-      transform: scale(1.02);
+      background: var(--status-available-bg);
+      border-color: var(--status-available-text);
     }
     .slot-item.selected {
       background: var(--primary);
       border-color: var(--primary);
-      color: white;
-      transform: scale(1.03);
-      box-shadow: 0 4px 12px rgba(26,58,92,0.25);
+      color: var(--surface);
     }
-    .slot-item.selected .slot-status-text { opacity: 0.8; }
+    .slot-item.selected .slot-status-text {
+      color: var(--surface);
+      opacity: 0.9;
+    }
     .slot-item.rented {
-      background: rgba(231,76,60,0.06);
-      border-color: rgba(231,76,60,0.2);
-      color: var(--danger);
+      background: var(--status-rented-bg);
+      border-color: var(--status-rented-border);
+      color: var(--status-rented-text);
       cursor: not-allowed;
-      opacity: 0.75;
+      opacity: 0.85;
     }
     .slot-item.class {
-      background: rgba(41,128,185,0.06);
-      border-color: rgba(41,128,185,0.2);
-      color: var(--info);
+      background: var(--status-class-bg);
+      border-color: var(--status-class-border);
+      color: var(--status-class-text);
       cursor: not-allowed;
-      opacity: 0.75;
+      opacity: 0.85;
     }
     .slot-item.unavailable {
-      background: rgba(189,195,199,0.2);
-      border-color: rgba(189,195,199,0.3);
-      color: var(--disabled);
+      background: var(--status-unavailable-bg);
+      border-color: var(--status-unavailable-border);
+      color: var(--status-unavailable-text);
       cursor: not-allowed;
-      opacity: 0.6;
+      opacity: 0.7;
     }
 
     .book-panel {
       position: sticky;
-      bottom: 70px;
-      background: white;
-      border: 1px solid var(--border);
+      bottom: 66px;
+      background: var(--surface-white);
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius) var(--radius) 0 0;
-      box-shadow: 0 -4px 24px rgba(26,58,92,0.12);
-      padding: 16px 20px;
+      box-shadow: 0 -4px 16px rgba(28, 29, 33, 0.1);
+      padding: 16px 18px;
       z-index: 50;
       display: none;
     }
-    .book-panel.visible { display: block; }
     @media (min-width: 768px) {
       .book-panel {
         position: static;
         border-radius: var(--radius);
+        box-shadow: var(--shadow-subtle);
         margin-top: 20px;
       }
-      .book-panel.visible { display: block; }
     }
   </style>
 </head>
@@ -194,130 +224,194 @@
 <div class="app-container">
   <!-- 데스크탑 헤더 -->
   <header class="desktop-header">
-    <div class="logo">🏛️ 강의실 <span>대여</span> 시스템</div>
+    <div class="logo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+      예술관 공간 대여
+      <span class="logo-sub">연습실 및 강의실 관리</span>
+    </div>
     <div class="header-right">
-      <div class="user-info">👤 <span class="user-name-display"></span></div>
+      <div class="user-info">
+        <span class="user-name-display"></span>
+        <span class="user-role-pill user-role-display"></span>
+      </div>
       <button class="header-logout-btn logout-btn">로그아웃</button>
     </div>
   </header>
 
   <!-- 데스크탑 사이드바 -->
   <aside class="desktop-sidebar">
-    <div style="padding:20px 24px;margin-bottom:8px;">
-      <div style="background:rgba(255,255,255,0.1);border-radius:12px;padding:16px;">
-        <div style="font-size:var(--font-sm);color:rgba(255,255,255,0.6);margin-bottom:4px;">👤 <span class="user-id-display"></span></div>
-        <div style="font-size:var(--font-lg);font-weight:700;color:white;" class="user-name-display"></div>
-        <div style="font-size:var(--font-xs);color:var(--accent);font-weight:600;" class="user-role-display"></div>
-      </div>
+    <div class="sidebar-profile-box">
+      <div class="sidebar-profile-id"><span class="user-id-display"></span></div>
+      <div class="sidebar-profile-name user-name-display"></div>
+      <div class="sidebar-profile-role user-role-display"></div>
     </div>
     <div class="sidebar-label">메뉴</div>
     <ul class="sidebar-nav">
-      <li><a href="home.html" data-page="home"><span class="nav-icon">🏠</span> 홈</a></li>
-      <li><a href="rooms.html" data-page="rooms"><span class="nav-icon">🚪</span> 강의실 목록</a></li>
-      <li><a href="my-reservations.html" data-page="my"><span class="nav-icon">📋</span> 내 예약</a></li>
-      <li><a href="profile.html" data-page="profile"><span class="nav-icon">👤</span> 내 정보</a></li>
+      <li>
+        <a href="home.html" data-page="home">
+          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg></span>
+          홈
+        </a>
+      </li>
+      <li>
+        <a href="rooms.html" data-page="rooms">
+          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h20"/><path d="M13 20V4a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16"/><circle cx="10" cy="12" r="0.8"/></svg></span>
+          강의실 목록
+        </a>
+      </li>
+      <li>
+        <a href="my-reservations.html" data-page="my">
+          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2"/><path d="M9 10h6"/><path d="M9 14h6"/><path d="M9 18h4"/></svg></span>
+          내 예약
+        </a>
+      </li>
+      <li>
+        <a href="profile.html" data-page="profile">
+          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6"/></svg></span>
+          내 정보
+        </a>
+      </li>
     </ul>
-    <div class="sidebar-divider"></div>
+    <div class="sidebar-divider admin-only"></div>
+    <div class="sidebar-label admin-only">관리자</div>
     <ul class="sidebar-nav admin-only">
-      <li><a href="admin.html" data-page="admin"><span class="nav-icon">🛠️</span> 관리자 페이지</a></li>
+      <li>
+        <a href="admin.html" data-page="admin">
+          <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+          관리자 페이지
+        </a>
+      </li>
     </ul>
-    <div style="margin-top:auto;padding:20px 12px 0;">
-      <button class="logout-btn" style="display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:8px;color:rgba(255,255,255,0.6);font-size:var(--font-sm);width:100%;background:none;border:none;cursor:pointer;">
-        <span>🚪</span> 로그아웃
+    <div style="margin-top:auto;padding:16px 12px 0;">
+      <button class="logout-btn" style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:var(--radius-sm);color:var(--text-on-dark-muted);font-size:var(--font-sm);width:100%;background:none;border:none;cursor:pointer;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        로그아웃
       </button>
     </div>
   </aside>
 
   <!-- 모바일 헤더 -->
   <header class="mobile-header">
-    <button onclick="history.back()" style="color:white;font-size:22px;background:none;border:none;cursor:pointer;padding:4px;">‹</button>
+    <button onclick="history.back()" aria-label="뒤로 가기" style="color:var(--text-on-dark);background:none;border:none;cursor:pointer;padding:4px;display:inline-flex;align-items:center;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
     <div class="logo" id="mobile-room-name">강의실 상세</div>
-    <button class="header-logout-btn logout-btn" style="padding:6px 12px !important;font-size:var(--font-xs) !important;">로그아웃</button>
+    <button class="header-logout-btn logout-btn">로그아웃</button>
   </header>
 
   <!-- 메인 -->
   <main class="main-content">
-    <div id="room-not-found" style="display:none;" class="empty-state">
-      <span class="empty-icon">❌</span>
-      <div class="empty-title">강의실을 찾을 수 없습니다</div>
-      <a href="rooms.html" class="btn btn-primary mt-4">목록으로 돌아가기</a>
-    </div>
-
-    <div id="room-detail-content">
-      <!-- 강의실 헤더 -->
-      <div class="room-detail-header">
-        <div class="rh-icon" id="room-icon"></div>
-        <div class="rh-name" id="room-name"></div>
-        <div class="rh-loc" id="room-loc"></div>
-        <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;" id="room-badges"></div>
+    <div class="main-inner">
+      <div id="room-not-found" style="display:none;" class="empty-state">
+        <span class="empty-icon">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+        </span>
+        <div class="empty-title">강의실을 찾을 수 없습니다</div>
+        <div class="empty-desc">요청하신 공간 정보가 존재하지 않습니다.</div>
+        <a href="rooms.html" class="btn btn-primary mt-4">목록으로 돌아가기</a>
       </div>
 
-      <!-- 강의실 정보 -->
-      <div class="card mb-6">
-        <div class="card-header"><h3>📋 강의실 정보</h3></div>
-        <div class="card-body">
-          <p id="room-desc" style="font-size:var(--font-md);color:var(--text-sub);line-height:1.7;margin-bottom:16px;"></p>
-          <div style="font-weight:700;font-size:var(--font-md);margin-bottom:10px;">🛠️ 구비 교구/장비</div>
-          <div class="equipment-list" id="equipment-list"></div>
-        </div>
-      </div>
-
-      <!-- 날짜 선택 -->
-      <div class="date-nav">
-        <button onclick="changeDate(-1)">‹</button>
-        <div class="date-display">
-          <div class="date-main" id="date-main"></div>
-          <div class="date-sub" id="date-sub"></div>
-        </div>
-        <button onclick="changeDate(1)">›</button>
-      </div>
-
-      <!-- 슬롯 범례 -->
-      <div class="slot-legend">
-        <div class="slot-legend-item"><div class="slot-legend-dot" style="background:rgba(39,174,96,0.3);border:2px solid rgba(39,174,96,0.5);"></div>선택 가능</div>
-        <div class="slot-legend-item"><div class="slot-legend-dot" style="background:var(--primary);"></div>선택됨</div>
-        <div class="slot-legend-item"><div class="slot-legend-dot" style="background:rgba(231,76,60,0.2);border:2px solid rgba(231,76,60,0.3);"></div>대여 중</div>
-        <div class="slot-legend-item"><div class="slot-legend-dot" style="background:rgba(41,128,185,0.15);border:2px solid rgba(41,128,185,0.3);"></div>수업</div>
-      </div>
-
-      <!-- 시간 선택 그리드 -->
-      <div style="font-weight:700;font-size:var(--font-lg);color:var(--primary);margin-bottom:12px;">⏰ 시간 선택 <span style="font-size:var(--font-sm);color:var(--text-sub);font-weight:500;">(30분 단위)</span></div>
-      <div class="time-slots-grid-mobile" id="time-slots"></div>
-
-      <!-- 선택된 시간 표시 -->
-      <div id="selected-info" style="display:none;padding:14px 20px;background:rgba(26,58,92,0.07);border-radius:var(--radius-sm);margin-bottom:16px;border-left:4px solid var(--primary);">
-        <div style="font-weight:700;color:var(--primary);font-size:var(--font-md);margin-bottom:4px;">✅ 선택된 시간</div>
-        <div id="selected-time-display" style="font-size:var(--font-sm);color:var(--text-sub);"></div>
-      </div>
-
-      <!-- 사용 불가 메시지 -->
-      <div id="unavailable-msg" style="display:none;" class="alert alert-danger">
-        <span class="alert-icon">🚫</span>
-        <span>이 시간대는 사용할 수 없습니다.</span>
-      </div>
-
-      <!-- 예약 버튼 -->
-      <div class="book-panel visible" id="book-panel" style="display:none;">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
-          <div>
-            <div style="font-size:var(--font-xs);color:var(--text-sub);">선택된 시간</div>
-            <div id="book-panel-time" style="font-weight:700;color:var(--primary);font-size:var(--font-md);"></div>
+      <div id="room-detail-content">
+        <!-- 강의실 헤더 -->
+        <div class="room-detail-header">
+          <div class="rh-top">
+            <div class="rh-icon" id="room-icon"></div>
+            <div>
+              <div class="rh-name" id="room-name"></div>
+              <div class="rh-loc" id="room-loc"></div>
+            </div>
           </div>
-          <button onclick="clearSelection()" style="color:var(--danger);font-size:var(--font-sm);background:none;border:none;cursor:pointer;font-weight:600;">취소</button>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;" id="room-badges"></div>
         </div>
-        <button class="btn btn-primary btn-full btn-lg" onclick="openBookingModal()">
-          🔖 예약하기
-        </button>
+
+        <!-- 강의실 정보 -->
+        <div class="card mb-6">
+          <div class="card-header"><h3>공간 정보 및 구비 자재</h3></div>
+          <div class="card-body">
+            <p id="room-desc" style="font-size:var(--font-sm);color:var(--text-secondary);line-height:1.65;margin-bottom:16px;"></p>
+            <div style="font-weight:700;font-size:var(--font-sm);color:var(--text-primary);margin-bottom:8px;">구비 교구 및 악기</div>
+            <div class="equipment-list" id="equipment-list"></div>
+          </div>
+        </div>
+
+        <!-- 날짜 선택 -->
+        <div class="date-nav">
+          <button onclick="changeDate(-1)" aria-label="이전 날짜">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="date-display">
+            <div class="date-main" id="date-main"></div>
+            <div class="date-sub" id="date-sub"></div>
+          </div>
+          <button onclick="changeDate(1)" aria-label="다음 날짜">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+
+        <!-- 슬롯 범례 -->
+        <div class="slot-legend">
+          <div class="slot-legend-item"><div class="slot-legend-dot" style="background:var(--surface-white);border:1px solid var(--status-available-text);"></div>선택 가능</div>
+          <div class="slot-legend-item"><div class="slot-legend-dot" style="background:var(--primary);"></div>선택됨</div>
+          <div class="slot-legend-item"><div class="slot-legend-dot" style="background:var(--status-rented-bg);border:1px solid var(--status-rented-border);"></div>대여 중</div>
+          <div class="slot-legend-item"><div class="slot-legend-dot" style="background:var(--status-class-bg);border:1px solid var(--status-class-border);"></div>수업 시간</div>
+        </div>
+
+        <!-- 시간 선택 그리드 -->
+        <div class="section-header" style="margin-bottom:10px;">
+          <span class="section-title">시간대 선택</span>
+          <span class="caption-text">30분 단위 · 최대 2시간 연속</span>
+        </div>
+        <div class="time-slots-grid-mobile" id="time-slots"></div>
+
+        <!-- 선택된 시간 표시 -->
+        <div id="selected-info" style="display:none;padding:12px 16px;background:var(--primary-soft);border:1px solid var(--primary-border);border-left:3px solid var(--primary);border-radius:var(--radius-sm);margin-bottom:16px;">
+          <div style="font-weight:700;color:var(--primary);font-size:var(--font-sm);margin-bottom:2px;">선택된 이용 시간</div>
+          <div id="selected-time-display" class="caption-text tabular-nums" style="color:var(--text-primary);"></div>
+        </div>
+
+        <!-- 사용 불가 메시지 -->
+        <div id="unavailable-msg" style="display:none;" class="alert alert-danger">
+          <span class="alert-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+          </span>
+          <span>이 시간대는 사용할 수 없습니다.</span>
+        </div>
+
+        <!-- 예약 버튼 -->
+        <div class="book-panel" id="book-panel" style="display:none;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <div>
+              <div class="caption-text">선택된 시간</div>
+              <div id="book-panel-time" class="tabular-nums" style="font-weight:700;color:var(--primary);font-size:var(--font-md);"></div>
+            </div>
+            <button onclick="clearSelection()" style="color:var(--text-secondary);font-size:var(--font-caption);background:none;border:none;cursor:pointer;font-weight:600;text-decoration:underline;">선택 해제</button>
+          </div>
+          <button class="btn btn-primary btn-full btn-lg" onclick="openBookingModal()">
+            대여 신청하기
+          </button>
+        </div>
       </div>
     </div>
   </main>
 
   <!-- 하단 네비게이션 -->
   <nav class="bottom-nav">
-    <a href="home.html" data-page="home"><span class="nav-icon">🏠</span><span>홈</span></a>
-    <a href="rooms.html" data-page="rooms"><span class="nav-icon">🚪</span><span>강의실</span></a>
-    <a href="my-reservations.html" data-page="my"><span class="nav-icon">📋</span><span>내 예약</span></a>
-    <a href="profile.html" data-page="profile"><span class="nav-icon">👤</span><span>내 정보</span></a>
+    <a href="home.html" data-page="home">
+      <span class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg></span>
+      <span>홈</span>
+    </a>
+    <a href="rooms.html" data-page="rooms">
+      <span class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h20"/><path d="M13 20V4a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16"/></svg></span>
+      <span>강의실</span>
+    </a>
+    <a href="my-reservations.html" data-page="my">
+      <span class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2"/><path d="M9 10h6"/><path d="M9 14h6"/></svg></span>
+      <span>내 예약</span>
+    </a>
+    <a href="profile.html" data-page="profile">
+      <span class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6"/></svg></span>
+      <span>내 정보</span>
+    </a>
   </nav>
 </div>
 
@@ -325,61 +419,66 @@
 <div class="modal-backdrop" id="booking-modal" style="display:none;" onclick="if(event.target===this)closeBookingModal()">
   <div class="modal">
     <div class="modal-handle"></div>
-    <div class="modal-title">📝 예약 신청</div>
+    <div class="modal-title">공간 대여 신청</div>
 
-    <div id="modal-room-info" style="background:var(--bg);border-radius:var(--radius-sm);padding:14px 16px;margin-bottom:20px;">
-      <div style="font-weight:700;font-size:var(--font-lg);" id="modal-room-name"></div>
-      <div style="color:var(--text-sub);font-size:var(--font-sm);" id="modal-time-info"></div>
+    <div id="modal-room-info" style="background:var(--surface-white);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;margin-bottom:18px;">
+      <div style="font-family:var(--font-serif);font-weight:700;font-size:var(--font-lg);margin-bottom:4px;" id="modal-room-name"></div>
+      <div class="caption-text tabular-nums" id="modal-time-info"></div>
     </div>
 
     <!-- 승인 필요 안내 -->
-    <div id="approval-notice" style="display:none;" class="alert alert-warning mb-4">
-      <span class="alert-icon">🔑</span>
-      <span>이 강의실은 <strong>조교 승인</strong>이 필요합니다.<br>신청 후 승인을 기다려주세요. (오후 6시 이후 신청 반려)</span>
+    <div id="approval-notice" style="display:none;" class="minimal-notice notice-warning mb-4">
+      <span class="notice-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+      </span>
+      <span>조교 사전 승인이 필요한 공간입니다. 오후 6시 이후 시작 신청은 자동 반려됩니다.</span>
     </div>
 
     <!-- 사용 목적 -->
     <div class="form-group">
-      <label class="form-label">사용 목적 <span class="required">*</span></label>
+      <label class="form-label">사용 목적<span class="required">*</span></label>
       <select class="form-select" id="purpose-select">
         <option value="">선택하세요</option>
         <option value="개인 연습">개인 연습</option>
         <option value="합주 연습">합주 연습</option>
-        <option value="스터디">스터디</option>
+        <option value="수업시연 연습">수업시연 연습</option>
+        <option value="그룹 스터디">그룹 스터디</option>
+        <option value="조별과제 모임">조별과제 모임</option>
         <option value="동아리 활동">동아리 활동</option>
         <option value="발표 준비">발표 준비</option>
-        <option value="강의">강의</option>
         <option value="기타">기타</option>
       </select>
     </div>
 
     <!-- 악기 사용 여부 -->
     <div class="form-group">
-      <label class="form-label">악기 사용 여부 <span class="required">*</span></label>
+      <label class="form-label">악기 사용 여부<span class="required">*</span></label>
       <div class="radio-group">
         <label class="radio-card" id="instrument-yes" onclick="selectInstrument(true)">
-          <input type="radio" name="instrument" value="yes"> 🎵 사용함
+          <input type="radio" name="instrument" value="yes"> 사용함
         </label>
         <label class="radio-card" id="instrument-no" onclick="selectInstrument(false)">
-          <input type="radio" name="instrument" value="no"> 📚 사용 안 함
+          <input type="radio" name="instrument" value="no"> 사용 안 함
         </label>
       </div>
     </div>
 
     <!-- 사용 교구 선택 -->
     <div class="form-group" id="equipment-select-group">
-      <label class="form-label">사용할 교구/장비 선택</label>
+      <label class="form-label">사용할 교구·장비 선택</label>
       <div class="checkbox-group" id="equipment-checkboxes"></div>
     </div>
 
     <div id="booking-error" class="alert alert-danger" style="display:none;">
-      <span class="alert-icon">⚠️</span>
+      <span class="alert-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </span>
       <span id="booking-error-msg"></span>
     </div>
 
-    <div style="display:flex;gap:12px;margin-top:4px;">
+    <div style="display:flex;gap:10px;margin-top:6px;">
       <button class="btn btn-ghost btn-full" onclick="closeBookingModal()">취소</button>
-      <button class="btn btn-primary btn-full btn-lg" onclick="submitBooking()">✅ 예약 신청</button>
+      <button class="btn btn-primary btn-full" onclick="submitBooking()">신청 확정</button>
     </div>
   </div>
 </div>
@@ -397,35 +496,31 @@ if (!room) {
   document.getElementById('room-detail-content').style.display = 'none';
 } else {
   document.getElementById('mobile-room-name').textContent = room.room_name;
-  document.getElementById('room-icon').textContent = room.icon;
+  document.getElementById('room-icon').innerHTML = getRoomIconSvg(room, 22);
   document.getElementById('room-name').textContent = room.room_name;
-  document.getElementById('room-loc').textContent = `${room.location} · 수용인원 ${room.capacity}명`;
+  document.getElementById('room-loc').textContent = `${room.location} · 수용 인원 ${room.capacity}명`;
   document.getElementById('room-desc').textContent = room.description;
 
-  // 뱃지
   const statusNow = Room.getCurrentStatus(roomId);
   document.getElementById('room-badges').innerHTML = `
-    <span class="status-badge status-${statusNow}" style="font-size:var(--font-sm);">${Room.getStatusLabel(statusNow)}</span>
-    ${room.requires_approval ? '<span class="approval-required">🔑 조교 승인 필요</span>' : ''}
+    <span class="status-badge status-${statusNow}">${Room.getStatusLabel(statusNow)}</span>
+    ${room.requires_approval ? `<span class="approval-required">${Icons.key(13)} 조교 승인 필요</span>` : ''}
   `;
 
-  // 교구 목록
   const equipment = Room.getEquipment(roomId);
   document.getElementById('equipment-list').innerHTML = equipment.length
-    ? equipment.map(e => `<span class="equipment-chip"><span class="chip-icon">🔧</span>${e.name} ${e.quantity > 1 ? '×' + e.quantity : ''}</span>`).join('')
-    : '<span style="color:var(--text-light)">등록된 교구가 없습니다</span>';
+    ? equipment.map(e => `<span class="equipment-chip"><span class="chip-icon">${Icons.tool(14)}</span>${e.name}${e.quantity > 1 ? ' ×' + e.quantity : ''}</span>`).join('')
+    : '<span class="caption-text">등록된 교구가 없습니다.</span>';
 
-  // 모달 교구 체크박스
   document.getElementById('equipment-checkboxes').innerHTML = equipment
     .map(e => `
       <label class="checkbox-item">
         <input type="checkbox" value="${e.name}">
-        <span>🔧 ${e.name} ${e.quantity > 1 ? '(×' + e.quantity + ')' : ''}</span>
+        <span>${e.name}${e.quantity > 1 ? ' (×' + e.quantity + ')' : ''}</span>
       </label>
-    `).join('') || '<p style="color:var(--text-light);font-size:var(--font-sm);">교구 없음</p>';
+    `).join('') || '<p class="caption-text">선택 가능한 교구가 없습니다.</p>';
 }
 
-// ─── 날짜/시간 슬롯 ───────────────────────────────────────
 let currentDate = new Date();
 currentDate.setHours(0,0,0,0);
 let selectedSlots = [];
@@ -433,7 +528,7 @@ let selectedSlots = [];
 function changeDate(delta) {
   const newDate = new Date(currentDate);
   newDate.setDate(newDate.getDate() + delta);
-  if (newDate < new Date().setHours(0,0,0,0)) return; // 과거 불가
+  if (newDate < new Date().setHours(0,0,0,0)) return;
   currentDate = newDate;
   selectedSlots = [];
   renderSlots();
@@ -445,8 +540,7 @@ function renderSlots() {
   const d = currentDate;
   document.getElementById('date-main').textContent =
     `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`;
-  document.getElementById('date-sub').textContent =
-    `${days[d.getDay()]}요일`;
+  document.getElementById('date-sub').textContent = `${days[d.getDay()]}요일`;
 
   if (!room) return;
 
@@ -464,17 +558,17 @@ function renderSlots() {
     const timeStr = `${String(dt.getHours()).padStart(2,'0')}:${String(dt.getMinutes()).padStart(2,'0')}`;
     const dtEnd = new Date(dt.getTime() + 30*60000);
     const timeEndStr = `${String(dtEnd.getHours()).padStart(2,'0')}:${String(dtEnd.getMinutes()).padStart(2,'0')}`;
-    const status = Reservation.getSlotStatus(roomId, dt);
+    const status = !room.is_active ? 'unavailable' : Reservation.getSlotStatus(roomId, dt);
     const isSelected = selectedSlots.some(s => s.getTime() === dt.getTime());
     const slotClass = isSelected ? 'selected' : status;
-    const statusLabels = { available:'선택 가능', rented:'대여 중', class:'수업', unavailable:'사용 불가' };
+    const statusLabels = { available:'선택 가능', rented:'대여 중', class:'수업 시간', unavailable:'사용 불가' };
     const isDisabled = status !== 'available';
     return `
-      <div class="slot-item ${slotClass}" 
+      <div class="slot-item ${slotClass}"
            onclick="${isDisabled ? `showUnavailable('${status}')` : `toggleSlot(new Date(${dt.getTime()}))`}"
            data-time="${dt.getTime()}">
-        <div class="slot-time">${timeStr}~${timeEndStr}</div>
-        <div class="slot-status-text">${isSelected ? '✓ 선택됨' : statusLabels[status]}</div>
+        <div class="slot-time">${timeStr}–${timeEndStr}</div>
+        <div class="slot-status-text">${isSelected ? '선택됨' : statusLabels[status]}</div>
       </div>
     `;
   }).join('');
@@ -485,9 +579,8 @@ function toggleSlot(dt) {
   if (idx >= 0) {
     selectedSlots.splice(idx, 1);
   } else {
-    // 연속된 슬롯만 허용 (최대 4개 = 2시간)
     if (selectedSlots.length >= 4) {
-      showToast('최대 2시간(4슬롯)까지 선택 가능합니다.', 'warning');
+      showToast('최대 2시간(4개 슬롯)까지 선택할 수 있습니다.', 'warning');
       return;
     }
     if (selectedSlots.length > 0) {
@@ -497,7 +590,7 @@ function toggleSlot(dt) {
       const isNext = dt.getTime() === last.getTime() + 30*60000;
       const isPrev = dt.getTime() === first.getTime() - 30*60000;
       if (!isNext && !isPrev) {
-        showToast('연속된 시간대만 선택 가능합니다.', 'warning');
+        showToast('연속된 시간대만 선택할 수 있습니다.', 'warning');
         return;
       }
     }
@@ -539,7 +632,6 @@ function clearSelection() {
   updateBookPanel();
 }
 
-// ─── 예약 모달 ────────────────────────────────────────────
 let instrumentUse = null;
 
 function openBookingModal() {
@@ -547,6 +639,7 @@ function openBookingModal() {
   instrumentUse = null;
   document.getElementById('purpose-select').value = '';
   document.querySelectorAll('#booking-modal .radio-card').forEach(c => c.classList.remove('selected'));
+  document.querySelectorAll('#booking-modal input[type="radio"]').forEach(r => r.checked = false);
   document.querySelectorAll('#equipment-checkboxes input').forEach(cb => cb.checked = false);
   document.getElementById('booking-error').style.display = 'none';
   document.getElementById('approval-notice').style.display = room.requires_approval ? 'flex' : 'none';
@@ -555,9 +648,8 @@ function openBookingModal() {
   const start = selectedSlots[0];
   const end = new Date(selectedSlots[selectedSlots.length-1].getTime()+30*60000);
   const fmt = dt => `${String(dt.getHours()).padStart(2,'0')}:${String(dt.getMinutes()).padStart(2,'0')}`;
-  document.getElementById('modal-room-name').textContent = `${room.icon} ${room.room_name}`;
-  document.getElementById('modal-time-info').textContent =
-    `📅 ${formatDate(start)} ${fmt(start)} ~ ${fmt(end)}`;
+  document.getElementById('modal-room-name').textContent = `${room.room_name} (${room.location})`;
+  document.getElementById('modal-time-info').textContent = `${formatDate(start)} ${fmt(start)} ~ ${fmt(end)}`;
   document.getElementById('booking-modal').style.display = 'flex';
 }
 
@@ -576,8 +668,8 @@ function submitBooking() {
   const errDiv = document.getElementById('booking-error');
   const errMsg = document.getElementById('booking-error-msg');
 
-  if (!purpose) { errMsg.textContent = '사용 목적을 선택하세요.'; errDiv.style.display='flex'; return; }
-  if (instrumentUse === null) { errMsg.textContent = '악기 사용 여부를 선택하세요.'; errDiv.style.display='flex'; return; }
+  if (!purpose) { errMsg.textContent = '사용 목적을 선택해 주세요.'; errDiv.style.display='flex'; return; }
+  if (instrumentUse === null) { errMsg.textContent = '악기 사용 여부를 선택해 주세요.'; errDiv.style.display='flex'; return; }
 
   errDiv.style.display = 'none';
   selectedSlots.sort((a,b)=>a-b);
@@ -598,12 +690,14 @@ function submitBooking() {
   if (result.success) {
     closeBookingModal();
     clearSelection();
-    const statusMsg = room.requires_approval ? '승인 대기 상태로 신청되었습니다.\n(관리자 승인 후 이용 가능)' : '강의실 대여 예약이 완료되었습니다!';
-    showToast(`✅ ${statusMsg}`, 'success', 4000);
+    const statusMsg = room.requires_approval
+      ? '승인 대기 상태로 신청되었습니다. (관리자 승인 후 이용 가능)'
+      : '강의실 대여 예약이 완료되었습니다.';
+    showToast(statusMsg, 'success', 4000);
     renderSlots();
 
     setTimeout(() => {
-      if (confirm(`${statusMsg}\n\n지금 [내 예약] 페이지로 이동하여 확인하시겠습니까?`)) {
+      if (confirm(`${statusMsg}\n\n[내 예약] 페이지로 이동해 확인하시겠습니까?`)) {
         window.location.href = 'my-reservations.html';
       }
     }, 300);
@@ -617,4 +711,3 @@ renderSlots();
 </script>
 </body>
 </html>
-

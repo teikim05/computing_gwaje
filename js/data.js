@@ -145,61 +145,61 @@ const DEFAULT_ROOMS = [
   {
     room_id: 'r001', room_name: '합주실', location: '1층', floor: 1,
     is_active: true, requires_approval: false,
-    icon: '🎵', description: '일반 합주 연습을 위한 공간입니다. 피아노, 보면대 등이 구비되어 있습니다.',
+    icon: 'music', description: '일반 합주 연습을 위한 공간입니다. 업라이트 피아노 및 보면대 등이 구비되어 있습니다.',
     capacity: 20
   },
   {
     room_id: 'r002', room_name: '콘서트홀', location: '1층', floor: 1,
     is_active: true, requires_approval: true,
-    icon: '🎭', description: '공연 및 발표를 위한 대형 홀입니다. 사전 조교 승인이 필요합니다.',
+    icon: 'stage', description: '공연 및 발표를 위한 대형 홀입니다. 조교 사전 승인이 필요합니다.',
     capacity: 200
   },
   {
     room_id: 'r003', room_name: '210호', location: '2층', floor: 2,
     is_active: true, requires_approval: false,
-    icon: '📚', description: '일반 강의실로 대여 가능합니다.',
+    icon: 'room', description: '이론 강의 및 스터디를 위한 일반 강의실입니다.',
     capacity: 40
   },
   {
     room_id: 'r004', room_name: '디지털 피아노실', location: '2층', floor: 2,
     is_active: true, requires_approval: true,
-    icon: '🎹', description: '디지털 피아노 개인 연습실입니다. 사전 조교 승인이 필요합니다.',
+    icon: 'piano', description: '디지털 피아노 연습실입니다. 조교 사전 승인이 필요합니다.',
     capacity: 10
   },
   {
     room_id: 'r005', room_name: '311호', location: '3층', floor: 3,
     is_active: true, requires_approval: false,
-    icon: '🏫', description: '일반 강의실입니다.',
+    icon: 'room', description: '이론 강의 및 모임에 적합한 일반 강의실입니다.',
     capacity: 35
   },
   {
     room_id: 'r006', room_name: '국악 합주실', location: '4층', floor: 4,
     is_active: true, requires_approval: false,
-    icon: '🥁', description: '국악 합주 연습을 위한 공간입니다.',
+    icon: 'drum', description: '국악 합주 연습을 위한 공간입니다.',
     capacity: 15
   },
   {
     room_id: 'r007', room_name: '국악 강의실', location: '4층', floor: 4,
     is_active: true, requires_approval: false,
-    icon: '🎶', description: '국악 관련 강의 및 연습 공간입니다.',
+    icon: 'music', description: '국악 관련 강의 및 실기 연습 공간입니다.',
     capacity: 25
   },
   {
     room_id: 'r008', room_name: '연습실', location: '5층', floor: 5,
     is_active: true, requires_approval: false,
-    icon: '🎼', description: '개인 악기 연습을 위한 공간입니다.',
+    icon: 'piano', description: '개인 악기 연습을 위한 공간입니다.',
     capacity: 5
   },
   {
     room_id: 'r009', room_name: '국악 연습실', location: '5층', floor: 5,
     is_active: true, requires_approval: false,
-    icon: '🪘', description: '국악 개인 연습 공간입니다.',
+    icon: 'drum', description: '국악 개인 연습 공간입니다.',
     capacity: 5
   },
   {
     room_id: 'r010', room_name: '연습실', location: '6층', floor: 6,
     is_active: false, requires_approval: false,
-    icon: '🎼', description: '현재 수리 중입니다.',
+    icon: 'piano', description: '시설 점검으로 인해 현재 이용할 수 없습니다.',
     capacity: 30
   },
 ];
@@ -556,6 +556,48 @@ const Room = {
     return this.getCurrentStatus(room_id);
   }
 };
+
+// ─── 선형 아이콘 시스템 (strokeWidth 1.6) ────────────────────────
+function makeSvg(paths, size = 18) {
+  return `<span class="icon" aria-hidden="true"><svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${paths}</svg></span>`;
+}
+
+const Icons = {
+  building: (s = 18) => makeSvg('<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/><path d="M9 10h.01"/><path d="M15 10h.01"/>', s),
+  home: (s = 18) => makeSvg('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/>', s),
+  door: (s = 18) => makeSvg('<path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h20"/><path d="M13 20V4a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16"/><circle cx="10" cy="12" r="0.8"/>', s),
+  clipboard: (s = 18) => makeSvg('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2"/><path d="M9 10h6"/><path d="M9 14h6"/><path d="M9 18h4"/>', s),
+  user: (s = 18) => makeSvg('<circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6"/>', s),
+  shield: (s = 18) => makeSvg('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>', s),
+  sliders: (s = 18) => makeSvg('<line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/>', s),
+  logout: (s = 16) => makeSvg('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>', s),
+  search: (s = 18) => makeSvg('<circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16" y2="16"/>', s),
+  calendar: (s = 16) => makeSvg('<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>', s),
+  clock: (s = 16) => makeSvg('<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/>', s),
+  key: (s = 15) => makeSvg('<circle cx="7.5" cy="15.5" r="4.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>', s),
+  music: (s = 18) => makeSvg('<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>', s),
+  piano: (s = 18) => makeSvg('<rect x="3" y="5" width="18" height="14" rx="2"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="8" y1="5" x2="8" y2="12"/><line x1="12" y1="5" x2="12" y2="12"/><line x1="16" y1="5" x2="16" y2="12"/>', s),
+  stage: (s = 18) => makeSvg('<path d="M4 20h16"/><path d="M6 20V8l6-4 6 4v12"/><path d="M9 14c0-1.7 1.3-3 3-3s3 1.3 3 3v6H9v-6z"/>', s),
+  tool: (s = 16) => makeSvg('<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>', s),
+  info: (s = 16) => makeSvg('<circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>', s),
+  alert: (s = 16) => makeSvg('<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>', s),
+  check: (s = 16) => makeSvg('<polyline points="20 6 9 17 4 12"/>', s),
+  x: (s = 16) => makeSvg('<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>', s),
+  chevronLeft: (s = 18) => makeSvg('<polyline points="15 18 9 12 15 6"/>', s),
+  chevronRight: (s = 18) => makeSvg('<polyline points="9 18 15 12 9 6"/>', s),
+  eye: (s = 18) => makeSvg('<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>', s),
+  eyeOff: (s = 18) => makeSvg('<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>', s),
+  plus: (s = 16) => makeSvg('<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>', s),
+};
+
+function getRoomIconSvg(room, size = 20) {
+  if (!room) return Icons.door(size);
+  const name = room.room_name || '';
+  if (name.includes('콘서트')) return Icons.stage(size);
+  if (name.includes('피아노') || name.includes('연습실')) return Icons.piano(size);
+  if (name.includes('합주') || name.includes('국악')) return Icons.music(size);
+  return Icons.door(size);
+}
 
 // ─── 유틸리티 ───────────────────────────────────────────────
 function showToast(message, type = 'info', duration = 3000) {
