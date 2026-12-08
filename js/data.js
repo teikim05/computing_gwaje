@@ -628,11 +628,11 @@ const Auth = {
     }
     const trimmedId = (student_id || '').trim();
     const trimmedName = (name || '').trim();
-    if (!/^\d{8}$/.test(trimmedId)) {
-      return { success: false, error: '학생 ID는 8자리 숫자여야 합니다. (예: 20250142)' };
+    if (!/^\d{6,12}$/.test(trimmedId)) {
+      return { success: false, error: '학생 ID는 6~12자리 숫자여야 합니다. (예: 2025001, 20250142)' };
     }
-    if (!/^(?=.*[a-zA-Z])(?=.*\d)\S{8,32}$/.test(password || '')) {
-      return { success: false, error: '초기 비밀번호는 공백 없이 8~32자 영문과 숫자 조합이어야 합니다.' };
+    if (!/^(?=.*[a-zA-Z])(?=.*\d)\S{6,32}$/.test(password || '')) {
+      return { success: false, error: '초기 비밀번호는 공백 없이 6~32자 영문과 숫자 조합이어야 합니다.' };
     }
 
     const existing = DB.users.find(u => u.student_id === trimmedId);
@@ -787,14 +787,14 @@ const CSVImporter = {
     const seenInFile = new Set();
 
     for (const row of parsed.rows) {
-      if (!/^\d{8}$/.test(row.student_id)) {
+      if (!/^\d{6,12}$/.test(row.student_id)) {
         report.errorCount++;
-        report.errors.push({ row: row.rowNumber, student_id: row.student_id || '(빈 값)', reason: '학생 ID는 8자리 숫자여야 합니다.' });
+        report.errors.push({ row: row.rowNumber, student_id: row.student_id || '(빈 값)', reason: '학생 ID는 6~12자리 숫자여야 합니다.' });
         continue;
       }
-      if (!/^[a-z0-9]{8}$/.test(row.password)) {
+      if (!/^[a-z0-9]{6,32}$/.test(row.password)) {
         report.errorCount++;
-        report.errors.push({ row: row.rowNumber, student_id: row.student_id, reason: '초기 비밀번호는 8자리 영문 소문자+숫자 조합이어야 합니다.' });
+        report.errors.push({ row: row.rowNumber, student_id: row.student_id, reason: '초기 비밀번호는 6~32자리 영문 소문자+숫자 조합이어야 합니다.' });
         continue;
       }
 

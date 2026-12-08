@@ -61,12 +61,12 @@ for ($i = 1; $i -lt $lines.Count; $i++) {
   $rawPw = $cols[1]
   $name = if ($cols.Count -ge 3 -and $cols[2] -ne "") { $cols[2] } else { "" }
 
-  if ($studentId -notmatch '^\d{8}$') {
-    $errors += "Row ${rowNum} ($studentId): invalid 8-digit student ID"
+  if ($studentId -notmatch '^\d{6,12}$') {
+    $errors += "Row ${rowNum} ($studentId): invalid 6-12 digit student ID"
     continue
   }
-  if ($rawPw -notmatch '^[a-z0-9]{8}$') {
-    $errors += "Row ${rowNum} ($studentId): password must be 8 lowercase alphanumeric chars"
+  if ($rawPw -notmatch '^[a-z0-9]{6,32}$') {
+    $errors += "Row ${rowNum} ($studentId): password must be 6-32 lowercase alphanumeric chars"
     continue
   }
 
