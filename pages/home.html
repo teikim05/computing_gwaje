@@ -114,7 +114,16 @@
 
       <!-- 오늘의 강의실 현황 -->
       <div class="section-header">
-        <span class="section-title">주요 공간 현황</span>
+        <span class="section-title">층별 연습실 바로가기</span>
+        <a href="rooms.html" class="section-link">전체 보기
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+      </div>
+
+      <div id="group-summary-list" class="room-grid mb-6"></div>
+
+      <div class="section-header">
+        <span class="section-title">주요 강의실 현황</span>
         <a href="rooms.html" class="section-link">전체 보기
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
         </a>
@@ -183,6 +192,7 @@
   </nav>
 </div>
 
+<script src="../js/students-seed.js"></script>
 <script src="../js/data.js"></script>
 <script>
 if (!initPage('home')) { /* redirect */ }
@@ -190,7 +200,7 @@ if (!initPage('home')) { /* redirect */ }
 const user = Session.currentUser;
 
 document.getElementById('greeting-sub').textContent =
-  `${maskName(user.name)} (${user.student_id}) 계정으로 로그인되어 있습니다.`;
+  `${maskName(user.name, user.student_id)} (${user.student_id}) 계정으로 로그인되어 있습니다.`;
 
 // 현재 예약 표시
 const activeRv = Reservation.getActiveReservation(user.id);
@@ -251,9 +261,30 @@ document.getElementById('summary-cards').innerHTML = `
   </div>
 `;
 
-// 강의실 현황 (처음 6개)
+// 층별 연습실 그룹 카드 (5층, 6층)
+document.getElementById('group-summary-list').innerHTML = Room.getGroups().map(group => {
+  const stats = Room.getGroupStats(group.group_id);
+  return `
+    <div class="room-card" onclick="location.href='rooms.html?group=${group.group_id}'">
+      <div class="room-card-inner">
+        <div class="room-icon">${Icons.folder(22)}</div>
+        <div class="room-info">
+          <div class="room-name">${group.title} (${stats.total}실)</div>
+          <div class="room-floor">${group.location} 1번 ~ 18번 연습실</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+            <span class="status-badge status-available">대여 가능 ${stats.available}실</span>
+            ${stats.rented > 0 ? `<span class="status-badge status-rented">사용 중 ${stats.rented}실</span>` : ''}
+          </div>
+        </div>
+        <span class="room-arrow">${Icons.chevronRight(18)}</span>
+      </div>
+    </div>
+  `;
+}).join('');
+
+// 주요 강의실 현황 (독립 공간 처음 4개)
 const roomList = document.getElementById('room-status-list');
-const previewRooms = allRooms.filter(r => r.is_active).slice(0, 6);
+const previewRooms = Room.getStandaloneRooms().filter(r => r.is_active).slice(0, 4);
 roomList.innerHTML = previewRooms.map(room => {
   const status = Room.getCurrentStatus(room.room_id);
   return `

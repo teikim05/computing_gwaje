@@ -22,18 +22,27 @@
         </svg>
       </div>
       <h1>예술관 연습실 및 강의실 대여</h1>
-      <p>학번 계정으로 로그인 후 이용할 수 있습니다.</p>
+      <p>발급된 학번 계정으로 로그인 후 이용할 수 있습니다.</p>
     </div>
 
     <div class="login-card">
       <h2>로그인</h2>
+
+      <div id="route-notice" class="alert alert-warning" style="display:none">
+        <span class="alert-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+        </span>
+        <span>자체 회원가입은 비활성화되어 있습니다. 발급된 학번 계정으로 로그인해 주세요.</span>
+      </div>
 
       <form id="login-form">
         <div class="form-group">
           <label class="form-label" for="student-id">
             학번 (ID)<span class="required">*</span>
           </label>
-          <input type="text" id="student-id" class="form-input tabular-nums" placeholder="학번 또는 ID를 입력하세요" maxlength="20"
+          <input type="text" id="student-id" class="form-input tabular-nums" placeholder="8자리 학번을 입력하세요 (예: 20250142)" maxlength="20"
             autocomplete="username" required>
         </div>
 
@@ -63,26 +72,22 @@
         </div>
 
         <p class="caption-text" style="margin-bottom:16px;">
-          타인의 계정 도용은 금지됩니다. 계정이 없는 경우 아래 회원가입으로 생성할 수 있습니다.
+          타인의 계정 도용은 금지됩니다. 계정은 관리자 또는 일괄 등록을 통해서만 발급되며, 로그인 후 내 정보에서 비밀번호를 변경할 수 있습니다.
         </p>
 
         <button type="submit" class="btn btn-primary btn-full btn-lg" id="login-btn">
           로그인
         </button>
 
-        <div class="login-links">
-          <a href="#" onclick="alert('조교실로 문의해 주세요. (02-1234-5678)');return false;">ID/PW 찾기</a>
-          <a href="pages/register.html" class="link-primary">회원가입 바로가기</a>
+        <div class="login-links" style="justify-content:flex-end;">
+          <a href="#" onclick="alert('계정 발급 및 초기 비밀번호 문의: 조교실 (02-1234-5678)');return false;">계정 및 비밀번호 문의</a>
         </div>
-
-        <a href="pages/register.html" class="btn btn-outline btn-full btn-lg" style="margin-top:14px;">
-          회원가입
-        </a>
       </form>
 
       <div class="test-account-box">
-        <div class="ta-title">테스트 계정 안내</div>
-        <div class="ta-row">학생 계정: 20210001 / 1234</div>
+        <div class="ta-title">초기 등록 계정 예시</div>
+        <div class="ta-row">CSV 학생 계정: 20250142 / k8m2p9x4</div>
+        <div class="ta-row">기존 학생 계정: 20210001 / 1234</div>
         <div class="ta-row">관리자 계정: 20200050 / admin1234</div>
       </div>
     </div>
@@ -92,10 +97,16 @@
     </div>
   </div>
 
+  <script src="js/students-seed.js"></script>
   <script src="js/data.js"></script>
   <script>
     if (Session.isLoggedIn()) {
       window.location.href = 'pages/home.html';
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('error') === 'registration_disabled') {
+      document.getElementById('route-notice').style.display = 'flex';
     }
 
     document.getElementById('toggle-pw').addEventListener('click', function () {
@@ -123,21 +134,21 @@
         return;
       }
 
-      btn.textContent = '로그인 중...';
+      btn.textContent = '인증 확인 중...';
       btn.disabled = true;
 
       setTimeout(() => {
         const result = Auth.login(student_id, password);
         if (result.success) {
           showToast('로그인되었습니다.', 'success');
-          setTimeout(() => { window.location.href = 'pages/home.html'; }, 400);
+          setTimeout(() => { window.location.href = 'pages/home.html'; }, 350);
         } else {
           errorMsg.textContent = result.error;
           errorDiv.style.display = 'flex';
           btn.textContent = '로그인';
           btn.disabled = false;
         }
-      }, 300);
+      }, 250);
     });
   </script>
 </body>

@@ -483,6 +483,7 @@
   </div>
 </div>
 
+<script src="../js/students-seed.js"></script>
 <script src="../js/data.js"></script>
 <script>
 if (!initPage('rooms')) {}
@@ -495,10 +496,15 @@ if (!room) {
   document.getElementById('room-not-found').style.display = 'block';
   document.getElementById('room-detail-content').style.display = 'none';
 } else {
+  const parentGroup = room.parent_group_id
+    ? Room.getGroups().find(g => g.group_id === room.parent_group_id)
+    : null;
   document.getElementById('mobile-room-name').textContent = room.room_name;
   document.getElementById('room-icon').innerHTML = getRoomIconSvg(room, 22);
   document.getElementById('room-name').textContent = room.room_name;
-  document.getElementById('room-loc').textContent = `${room.location} · 수용 인원 ${room.capacity}명`;
+  document.getElementById('room-loc').textContent = parentGroup
+    ? `${parentGroup.title} > ${room.room_name} · 수용 인원 ${room.capacity}명`
+    : `${room.location} · 수용 인원 ${room.capacity}명`;
   document.getElementById('room-desc').textContent = room.description;
 
   const statusNow = Room.getCurrentStatus(roomId);

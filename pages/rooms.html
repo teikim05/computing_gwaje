@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>강의실 목록 - 예술관 공간 대여 시스템</title>
+  <title>강의실 및 연습실 목록 - 예술관 공간 대여 시스템</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet">
@@ -95,7 +95,7 @@
     <div class="main-inner">
       <div class="page-header">
         <div class="page-title">강의실 및 연습실 목록</div>
-        <div class="page-subtitle">공간을 선택하면 구비 장비, 승인 조건, 30분 단위 예약 시간표를 확인할 수 있습니다.</div>
+        <div class="page-subtitle">층별 연습실 폴더를 펼치거나 강의실을 선택해 시간대별 예약을 진행합니다.</div>
       </div>
 
       <!-- 검색 -->
@@ -103,30 +103,44 @@
         <span class="search-icon">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16" y2="16"/></svg>
         </span>
-        <input type="text" id="search-input" placeholder="강의실 이름 또는 층수 검색" oninput="filterRooms()">
+        <input type="text" id="search-input" placeholder="공간명, 번호 또는 층수 검색 (예: 5층 3번, 콘서트홀)" oninput="filterRooms()">
       </div>
 
       <!-- 층별 필터 -->
       <div class="filter-tabs" id="floor-tabs">
-        <button class="filter-tab active" onclick="selectFloor(0, this)">전체</button>
-        <button class="filter-tab" onclick="selectFloor(1, this)">1층</button>
-        <button class="filter-tab" onclick="selectFloor(2, this)">2층</button>
-        <button class="filter-tab" onclick="selectFloor(3, this)">3층</button>
-        <button class="filter-tab" onclick="selectFloor(4, this)">4층</button>
-        <button class="filter-tab" onclick="selectFloor(5, this)">5층</button>
-        <button class="filter-tab" onclick="selectFloor(6, this)">6층</button>
+        <button class="filter-tab active" data-floor="0" onclick="selectFloor(0, this)">전체</button>
+        <button class="filter-tab" data-floor="1" onclick="selectFloor(1, this)">1층</button>
+        <button class="filter-tab" data-floor="2" onclick="selectFloor(2, this)">2층</button>
+        <button class="filter-tab" data-floor="3" onclick="selectFloor(3, this)">3층</button>
+        <button class="filter-tab" data-floor="4" onclick="selectFloor(4, this)">4층</button>
+        <button class="filter-tab" data-floor="5" onclick="selectFloor(5, this)">5층</button>
+        <button class="filter-tab" data-floor="6" onclick="selectFloor(6, this)">6층</button>
       </div>
 
       <!-- 상태 범례 -->
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;">
         <span class="status-badge status-available">대여 가능</span>
-        <span class="status-badge status-rented">대여 중</span>
+        <span class="status-badge status-rented">사용 중</span>
         <span class="status-badge status-class">수업 시간</span>
-        <span class="status-badge status-unavailable">사용 불가</span>
+        <span class="status-badge status-unavailable">점검 중</span>
       </div>
 
-      <!-- 강의실 목록 -->
-      <div id="room-list" class="room-grid"></div>
+      <!-- 층별 연습실 폴더 (5층 연습실, 6층 연습실) -->
+      <section id="practice-folder-section" style="display:none;">
+        <div class="section-header">
+          <span class="section-title">층별 연습실 (폴더)</span>
+          <span class="caption-text">폴더를 누르면 1번 ~ 18번 연습실이 펼쳐집니다</span>
+        </div>
+        <div id="folder-list" class="folder-stack"></div>
+      </section>
+
+      <!-- 일반 강의실 및 합주실 목록 -->
+      <section id="standalone-room-section" style="display:none;">
+        <div class="section-header">
+          <span class="section-title">강의실 및 합주실</span>
+        </div>
+        <div id="room-list" class="room-grid"></div>
+      </section>
 
       <div id="empty-state" class="empty-state" style="display:none;">
         <span class="empty-icon">
@@ -159,58 +173,162 @@
   </nav>
 </div>
 
+<script src="../js/students-seed.js"></script>
 <script src="../js/data.js"></script>
 <script>
 if (!initPage('rooms')) {}
 
 let selectedFloor = 0;
+const expandedGroups = new Set();
+
+// URL 파라미터로 특정 폴더 열기 지원 (?group=grp_5f_practice)
+const urlParams = new URLSearchParams(window.location.search);
+const initialGroup = urlParams.get('group');
+if (initialGroup) {
+  expandedGroups.add(initialGroup);
+}
 
 function selectFloor(floor, btn) {
   selectedFloor = floor;
   document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
+  if (floor === 5) expandedGroups.add('grp_5f_practice');
+  if (floor === 6) expandedGroups.add('grp_6f_practice');
+  filterRooms();
+}
+
+function toggleFolder(groupId) {
+  if (expandedGroups.has(groupId)) {
+    expandedGroups.delete(groupId);
+  } else {
+    expandedGroups.add(groupId);
+  }
   filterRooms();
 }
 
 function filterRooms() {
-  const query = document.getElementById('search-input').value.toLowerCase();
-  const rooms = DB.rooms.filter(room => {
+  const query = document.getElementById('search-input').value.trim().toLowerCase();
+
+  // 1. 층별 연습실 폴더(5층 연습실, 6층 연습실) 렌더링
+  const groups = Room.getGroups().filter(g => selectedFloor === 0 || g.floor === selectedFloor);
+  const matchingFolders = [];
+
+  groups.forEach(group => {
+    const children = Room.getByGroup(group.group_id);
+    const groupMatches = group.title.toLowerCase().includes(query) || group.location.toLowerCase().includes(query);
+    const filteredChildren = !query || groupMatches
+      ? children
+      : children.filter(r =>
+          r.room_name.toLowerCase().includes(query) ||
+          (r.short_name && r.short_name.toLowerCase().includes(query)) ||
+          r.location.toLowerCase().includes(query)
+        );
+
+    if (filteredChildren.length > 0) {
+      matchingFolders.push({ group, children: filteredChildren, autoExpand: !!query });
+    }
+  });
+
+  const folderSection = document.getElementById('practice-folder-section');
+  const folderList = document.getElementById('folder-list');
+
+  if (matchingFolders.length > 0) {
+    folderSection.style.display = 'block';
+    folderList.innerHTML = matchingFolders.map(({ group, children, autoExpand }) => {
+      const stats = Room.getGroupStats(group.group_id);
+      const isOpen = autoExpand || expandedGroups.has(group.group_id);
+      return `
+        <div class="folder-accordion ${isOpen ? 'open' : ''}" id="folder-${group.group_id}">
+          <button type="button" class="folder-header" aria-expanded="${isOpen}" onclick="toggleFolder('${group.group_id}')">
+            <div class="folder-header-left">
+              <div class="folder-icon-box">${Icons.folder(20)}</div>
+              <div class="folder-title-wrap">
+                <div class="folder-title">
+                  <span>${group.title}</span>
+                  <span class="folder-count-badge">${stats.total}개실</span>
+                </div>
+                <div class="folder-meta">
+                  <span>대여 가능 ${stats.available}실</span>
+                  <span>·</span>
+                  <span>사용 중 ${stats.rented}실</span>
+                  ${stats.unavailable > 0 ? `<span>·</span><span>점검 중 ${stats.unavailable}실</span>` : ''}
+                </div>
+              </div>
+            </div>
+            <span class="folder-chevron">${Icons.chevronDown(18)}</span>
+          </button>
+          <div class="folder-body">
+            <div class="mini-room-grid">
+              ${children.map(room => {
+                const status = Room.getCurrentStatus(room.room_id);
+                const curRv = status === 'rented' ? Room.getCurrentReservation(room.room_id) : null;
+                return `
+                  <div class="mini-room-card ${status === 'unavailable' ? 'is-unavailable' : ''}"
+                       onclick="location.href='room-detail.html?id=${room.room_id}'">
+                    <div class="mini-room-top">
+                      <span class="mini-room-title">${room.room_name}</span>
+                      <span class="room-arrow">${Icons.chevronRight(14)}</span>
+                    </div>
+                    <div class="mini-room-sub">
+                      ${curRv ? `${formatTime(curRv.start_time)}~${formatTime(curRv.end_time)} 이용 중` : `수용 ${room.capacity}명 · 피아노`}
+                    </div>
+                    <div class="mini-room-status">
+                      <span class="status-badge status-${status}">${Room.getStatusLabel(status)}</span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  } else {
+    folderSection.style.display = 'none';
+    folderList.innerHTML = '';
+  }
+
+  // 2. 일반 강의실 및 합주실 목록 렌더링
+  const standaloneRooms = Room.getStandaloneRooms().filter(room => {
     const matchFloor = selectedFloor === 0 || room.floor === selectedFloor;
-    const matchSearch = room.room_name.toLowerCase().includes(query) ||
-                        room.location.toLowerCase().includes(query);
+    const matchSearch = !query ||
+      room.room_name.toLowerCase().includes(query) ||
+      room.location.toLowerCase().includes(query);
     return matchFloor && matchSearch;
   });
 
+  const standaloneSection = document.getElementById('standalone-room-section');
   const list = document.getElementById('room-list');
-  const empty = document.getElementById('empty-state');
 
-  if (rooms.length === 0) {
+  if (standaloneRooms.length > 0) {
+    standaloneSection.style.display = 'block';
+    list.innerHTML = standaloneRooms.map(room => {
+      const status = Room.getCurrentStatus(room.room_id);
+      return `
+        <div class="room-card" onclick="location.href='room-detail.html?id=${room.room_id}'">
+          <div class="room-card-inner">
+            <div class="room-icon">${getRoomIconSvg(room, 22)}</div>
+            <div class="room-info">
+              <div class="room-name">${room.room_name}</div>
+              <div class="room-floor">${room.location} · 수용 ${room.capacity}명</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center;">
+                <span class="status-badge status-${status}">${Room.getStatusLabel(status)}</span>
+                ${room.requires_approval ? `<span class="approval-required">${Icons.key(13)} 승인 필요</span>` : ''}
+              </div>
+            </div>
+            <span class="room-arrow">${Icons.chevronRight(18)}</span>
+          </div>
+          ${!room.is_active ? `<div class="room-inactive-bar">${Icons.alert(14)} 시설 점검으로 인해 현재 대여가 제한됩니다.</div>` : ''}
+        </div>
+      `;
+    }).join('');
+  } else {
+    standaloneSection.style.display = 'none';
     list.innerHTML = '';
-    empty.style.display = 'block';
-    return;
   }
 
-  empty.style.display = 'none';
-  list.innerHTML = rooms.map(room => {
-    const status = Room.getCurrentStatus(room.room_id);
-    return `
-      <div class="room-card" onclick="location.href='room-detail.html?id=${room.room_id}'">
-        <div class="room-card-inner">
-          <div class="room-icon">${getRoomIconSvg(room, 22)}</div>
-          <div class="room-info">
-            <div class="room-name">${room.room_name}</div>
-            <div class="room-floor">${room.location} · 수용 ${room.capacity}명</div>
-            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center;">
-              <span class="status-badge status-${status}">${Room.getStatusLabel(status)}</span>
-              ${room.requires_approval ? `<span class="approval-required">${Icons.key(13)} 승인 필요</span>` : ''}
-            </div>
-          </div>
-          <span class="room-arrow">${Icons.chevronRight(18)}</span>
-        </div>
-        ${!room.is_active ? `<div class="room-inactive-bar">${Icons.alert(14)} 시설 점검으로 인해 현재 대여가 제한됩니다.</div>` : ''}
-      </div>
-    `;
-  }).join('');
+  const empty = document.getElementById('empty-state');
+  empty.style.display = (matchingFolders.length === 0 && standaloneRooms.length === 0) ? 'block' : 'none';
 }
 
 filterRooms();

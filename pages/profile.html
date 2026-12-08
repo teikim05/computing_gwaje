@@ -94,7 +94,7 @@
     <div class="main-inner">
       <div class="page-header">
         <div class="page-title">내 정보</div>
-        <div class="page-subtitle">계정 정보와 공간 이용 규정을 확인합니다.</div>
+        <div class="page-subtitle">계정 정보, 비밀번호 변경 및 공간 이용 규정을 확인합니다.</div>
       </div>
 
       <!-- 프로필 카드 -->
@@ -125,11 +125,59 @@
               <span style="color:var(--text-secondary);font-size:var(--font-sm);">활성 예약</span>
               <span class="tabular-nums" style="font-weight:700;font-size:var(--font-md);color:var(--status-available-text);" id="active-rv-count"></span>
             </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 0 0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--border);">
               <span style="color:var(--text-secondary);font-size:var(--font-sm);">가입일</span>
               <span class="tabular-nums" style="font-weight:600;font-size:var(--font-md);" id="profile-created"></span>
             </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 0 0;">
+              <span style="color:var(--text-secondary);font-size:var(--font-sm);">비밀번호 변경일</span>
+              <span class="tabular-nums" style="font-weight:600;font-size:var(--font-sm);color:var(--text-secondary);" id="profile-pw-changed"></span>
+            </div>
           </div>
+        </div>
+      </div>
+
+      <!-- 비밀번호 변경 카드 (로그인된 사용자 전용) -->
+      <div class="card mb-6">
+        <div class="card-header">
+          <h3>비밀번호 변경</h3>
+        </div>
+        <div class="card-body">
+          <p class="caption-text mb-4">
+            초기 비밀번호를 사용 중인 경우 보안을 위해 새 비밀번호로 변경해 주세요. (8~32자, 영문·숫자 포함)
+          </p>
+          <form id="change-password-form">
+            <div class="form-group">
+              <label class="form-label" for="current-password">현재 비밀번호<span class="required">*</span></label>
+              <input type="password" id="current-password" class="form-input" placeholder="현재 비밀번호를 입력하세요" autocomplete="current-password" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="new-password">새 비밀번호<span class="required">*</span></label>
+              <input type="password" id="new-password" class="form-input" placeholder="8자 이상 영문과 숫자 조합" autocomplete="new-password" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="confirm-password">새 비밀번호 확인<span class="required">*</span></label>
+              <input type="password" id="confirm-password" class="form-input" placeholder="새 비밀번호를 다시 입력하세요" autocomplete="new-password" required>
+            </div>
+
+            <div id="pw-change-error" class="alert alert-danger" style="display:none;">
+              <span class="alert-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </span>
+              <span id="pw-change-error-msg"></span>
+            </div>
+
+            <div id="pw-change-success" class="alert alert-success" style="display:none;">
+              <span class="alert-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span>비밀번호가 안전하게 변경되었습니다. 다음 로그인부터 새 비밀번호가 적용됩니다.</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" id="pw-change-btn">
+              비밀번호 변경 저장
+            </button>
+          </form>
         </div>
       </div>
 
@@ -181,6 +229,7 @@
   </nav>
 </div>
 
+<script src="../js/students-seed.js"></script>
 <script src="../js/data.js"></script>
 <script>
 if (!initPage('profile')) {}
@@ -188,19 +237,48 @@ if (!initPage('profile')) {}
 const user = Session.currentUser;
 const myRvs = DB.reservations.filter(r => r.user_id === user.id);
 const activeRvs = myRvs.filter(r => ['reserved','pending','in_use'].includes(r.status));
+const fullNameText = user.name && user.name.trim() ? user.name : `학생 (${user.student_id})`;
 
-document.getElementById('profile-name').textContent = user.name;
-document.getElementById('profile-full-name').textContent = user.name;
+document.getElementById('profile-name').textContent = fullNameText;
+document.getElementById('profile-full-name').textContent = user.name && user.name.trim() ? user.name : '미등록 (학번 로그인)';
 document.getElementById('profile-id').textContent = user.student_id;
 document.getElementById('profile-role').textContent = user.role === 'admin' ? '관리자' : '학생';
 document.getElementById('profile-student-id').textContent = user.student_id;
 document.getElementById('total-rv-count').textContent = myRvs.length + '회';
 document.getElementById('active-rv-count').textContent = activeRvs.length + '건';
 document.getElementById('profile-created').textContent = formatDate(user.created_at);
+document.getElementById('profile-pw-changed').textContent = user.password_changed_at
+  ? formatDatetime(user.password_changed_at)
+  : '초기 비밀번호 (미변경)';
 
 // 내 정보 페이지에서는 헤더/사이드바도 마스킹 없이 실명 전체 표시
 document.querySelectorAll('.user-name-display').forEach(el => {
-  el.textContent = user.name;
+  el.textContent = fullNameText;
+});
+
+// 비밀번호 변경 폼 처리
+document.getElementById('change-password-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const curPw = document.getElementById('current-password').value;
+  const newPw = document.getElementById('new-password').value;
+  const confPw = document.getElementById('confirm-password').value;
+  const errBox = document.getElementById('pw-change-error');
+  const errMsg = document.getElementById('pw-change-error-msg');
+  const okBox = document.getElementById('pw-change-success');
+
+  errBox.style.display = 'none';
+  okBox.style.display = 'none';
+
+  const result = Auth.changePassword(curPw, newPw, confPw);
+  if (result.success) {
+    this.reset();
+    okBox.style.display = 'flex';
+    document.getElementById('profile-pw-changed').textContent = formatDatetime(Session.currentUser.password_changed_at);
+    showToast('비밀번호가 변경되었습니다.', 'success');
+  } else {
+    errMsg.textContent = result.error;
+    errBox.style.display = 'flex';
+  }
 });
 </script>
 </body>

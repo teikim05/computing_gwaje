@@ -1583,6 +1583,204 @@ tbody td {
 .toast-info { background: var(--bg-canvas-elevated); color: var(--text-on-dark); border-color: var(--bg-canvas-border); }
 
 /* ===================================
+   층별 연습실 폴더 (아코디언 / 계층 목록)
+   =================================== */
+
+.folder-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.folder-accordion {
+  background: var(--surface-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-subtle);
+  transition: border-color 0.15s ease;
+}
+
+.folder-accordion.open {
+  border-color: var(--primary);
+}
+
+.folder-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 18px;
+  background: var(--surface-white);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.folder-header:hover {
+  background: var(--surface);
+}
+
+.folder-accordion.open .folder-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.folder-header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 1;
+}
+
+.folder-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.folder-accordion.open .folder-icon-box {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--surface);
+}
+
+.folder-title-wrap {
+  min-width: 0;
+  flex: 1;
+}
+
+.folder-title {
+  font-family: var(--font-serif);
+  font-size: var(--font-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.folder-count-badge {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.folder-meta {
+  font-size: var(--font-caption);
+  color: var(--text-secondary);
+  margin-top: 3px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.folder-chevron {
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.2s ease, color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.folder-accordion.open .folder-chevron {
+  transform: rotate(180deg);
+  color: var(--primary);
+}
+
+.folder-body {
+  display: none;
+  padding: 16px;
+  background: var(--surface);
+}
+
+.folder-accordion.open .folder-body {
+  display: block;
+}
+
+.mini-room-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+@media (min-width: 600px) {
+  .mini-room-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .mini-room-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.mini-room-card {
+  background: var(--surface-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 13px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.mini-room-card:hover {
+  border-color: var(--primary);
+  background: var(--surface-white);
+}
+
+.mini-room-card.is-unavailable {
+  background: var(--surface-muted);
+  opacity: 0.82;
+}
+
+.mini-room-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.mini-room-title {
+  font-family: var(--font-serif);
+  font-size: var(--font-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.mini-room-sub {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-room-status {
+  margin-top: 2px;
+}
+
+/* ===================================
    데스크탑 전용 확장
    =================================== */
 
